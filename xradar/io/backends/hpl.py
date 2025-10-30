@@ -414,10 +414,12 @@ class HplFile:
 
 class HplArrayWrapper(BackendArray):
     def __init__(self, data, name):
+        """TODO: Implement this function"""
         self.data = data
-        self.shape = data.shape
         self.name = name
-        self.dtype = np.dtype("float32")
+        self.shape = data.shape
+        self.dtype = data.dtype
+        super().__init__()
 
     def __getitem__(self, key: tuple):
         return indexing.explicit_indexing_adapter(
